@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "抖音收藏音乐",
+  "version": "1.0.0",
+  "description": "在独立窗口顺序或随机播放抖音收藏音乐。",
+  "action": {
+    "default_title": "打开抖音收藏音乐"
+  },
+  "background": {
+    "service_worker": "open.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.douyin.com/user/*"
+      ],
+      "js": [
+        "collection.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.douyin.com/user/*"
+      ],
+      "js": [
+        "player.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
