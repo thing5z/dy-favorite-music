@@ -28,6 +28,11 @@ internal sealed class PlayerWindow : Form {
     public PlayerWindow(){
         Text=Launcher.Product;ClientSize=new System.Drawing.Size(1040,710);MinimumSize=new System.Drawing.Size(760,510);StartPosition=FormStartPosition.CenterScreen;
         ui=(W.UserControl)XamlReader.Parse(Launcher.Script("Library.xaml"));
+        Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        using(var stream=Launcher.Resource("App.ico")){
+            var decoder=new System.Windows.Media.Imaging.IconBitmapDecoder(stream,System.Windows.Media.Imaging.BitmapCreateOptions.PreservePixelFormat,System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
+            Find<W.Image>("BrandIcon").Source=decoder.Frames.OrderBy(f=>Math.Abs(f.PixelWidth-64)).First();
+        }
         Controls.Add(new ElementHost{Dock=DockStyle.Fill,Child=ui});
         Button("Library",delegate{queueView=false;Render();});
         Button("Queue",delegate{queueView=true;Render();});
@@ -65,7 +70,7 @@ internal sealed class PlayerWindow : Form {
         string q=Find<W.TextBox>("Search").Text.Trim();
         var list=queueView?upcoming:tracks;
         Label("Heading",queueView?"接下来播放":"收藏歌曲");
-        Label("Status",tracks.Count==0?"点击左侧「登录 / 同步收藏」，把抖音收藏导入资料库。":list.Count+" 首　·　双击歌曲播放");
+        Label("Status",tracks.Count==0?"点击上方「登录 / 同步收藏」，把抖音收藏导入资料库。":list.Count+" 首　·　双击歌曲播放");
         Find<W.ListBox>("Rows").ItemsSource=list.Where(s=>(s.Title+" "+s.Artist).IndexOf(q,StringComparison.CurrentCultureIgnoreCase)>=0).ToArray();
     }
     void Previous(){if(history.Count>0){if(current!=null)upcoming.Insert(0,current);Start(history.Pop());}else if(current!=null)Start(current);}
@@ -92,3 +97,4 @@ internal sealed class PlayerWindow : Form {
         catch(Exception){source++;OpenSource();}
     }
 }
+
