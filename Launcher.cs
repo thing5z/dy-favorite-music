@@ -51,7 +51,11 @@ internal static class Launcher {
         AppDomain.CurrentDomain.AssemblyResolve += Resolve;
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new PlayerWindow());
+        bool owner;
+        using(var guard=new System.Threading.Mutex(true,@"Local\DyFavoriteMusic.Preview02",out owner)){
+            if(!owner){MessageBox.Show("播放器已打开。",Product);return;}
+            try{Application.Run(new PlayerWindow());}finally{guard.ReleaseMutex();}
+        }
     }
 }
 
