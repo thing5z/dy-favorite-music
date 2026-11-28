@@ -1,15 +1,13 @@
 # 抖音收藏音乐
 
-Windows x64 独立桌面播放器。下载仓库中的 **DyFavoriteMusic.exe**，双击即可启动。界面、播放器逻辑和 WebView2 加载组件均嵌入 EXE。运行依赖 Microsoft Edge WebView2 Runtime。
+Windows x64 桌面音乐播放器。下载 **DyFavoriteMusic.exe**，双击打开独立的音乐资料库。
 
-## 听收藏
+首次使用点左侧「登录 / 同步收藏」，在抖音官方页面登录，再点「重新读取收藏」。看到读取数量后点「导入并返回」。若页面还有下一页，可先在同步窗口滚动加载更多。导入后同步窗口会关闭。应用把曲目保存在当前 Windows 用户的本地目录，下次打开即可查看。
 
-首次打开时点击顶部「登录 / 收藏原页」，在抖音官方页面完成登录，再点「我的音乐」。登录状态保存在本机当前 Windows 用户的播放器目录里，以后可直接打开。应用的登录与 Chrome 分开保存。
+双击歌曲开始播放，可搜索歌名和作者，查看接下来播放的队列、拖动进度、切换顺序播放、随机播放或单曲循环。曲目由原生 Windows 音频组件在线播放，部分原声仅有片段。音源链接失效时需重新同步。同步以实际加载并导入的曲目替换本地列表。
 
-点选歌曲开始播放。支持搜索、暂停、上一首、下一首、进度拖动、顺序播放、随机播放和单曲循环。收藏列表取自网页实际加载的曲目，原声音源可能是片段。需要加载更多时点播放器内的「打开收藏原页」，滚动加载后点「返回播放器」。
+## 构建与实现
 
-## 构建
+Windows 下运行 build.cmd。主界面为 WPF，播放引擎为 System.Windows.Media.MediaPlayer。WebView2 仅用于登录和读取收藏响应；桌面版无需 Chrome 扩展。登录使用本应用的 WebView2 配置文件。项目保留早期可选浏览器扩展源码。
 
-在 Windows 上运行 build.cmd，从 NuGet 获取固定版本的 Microsoft.Web.WebView2 SDK 并用 .NET Framework 编译器生成 x64 EXE。也可以设置 WEBVIEW2_MANAGED 与 WEBVIEW2_NATIVE 指向同版本 SDK 的托管 DLL 和 x64 加载组件目录。Microsoft WebView2 组件遵循其 SDK 许可。
-
-仓库里的 manifest.json 和 open.js 供可选的 Chrome 扩展入口使用。桌面版直接运行 EXE。
+构建脚本使用固定版本 Microsoft.Web.WebView2 SDK 和 .NET Framework 64 位编译器。也可指定 WEBVIEW2_MANAGED 及 WEBVIEW2_NATIVE 目录。Windows 系统需要 WebView2 Runtime 和可播放对应音频格式的媒体组件。
